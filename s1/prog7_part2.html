@@ -658,7 +658,7 @@
 
   <div class="line-card emily" id="line-1">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩‍🦰</span>
+      <span class="speaker-avatar">👱‍♀️</span>
       <div class="speaker-name">Emily</div>
     </div>
     <div class="line-body">
@@ -688,7 +688,7 @@
 
   <div class="line-card emily" id="line-3">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩‍🦰</span>
+      <span class="speaker-avatar">👱‍♀️</span>
       <div class="speaker-name">Emily</div>
     </div>
     <div class="line-body">
@@ -703,7 +703,7 @@
 
   <div class="line-card mao" id="line-4">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩</span>
+      <span class="speaker-avatar">👧</span>
       <div class="speaker-name">Mao</div>
     </div>
     <div class="line-body">
@@ -718,7 +718,7 @@
 
   <div class="line-card mao" id="line-5">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩</span>
+      <span class="speaker-avatar">👧</span>
       <div class="speaker-name">Mao</div>
     </div>
     <div class="line-body">
@@ -733,7 +733,7 @@
 
   <div class="line-card emily" id="line-6">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩‍🦰</span>
+      <span class="speaker-avatar">👱‍♀️</span>
       <div class="speaker-name">Emily</div>
     </div>
     <div class="line-body">
@@ -748,7 +748,7 @@
 
   <div class="line-card emily" id="line-7">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩‍🦰</span>
+      <span class="speaker-avatar">👱‍♀️</span>
       <div class="speaker-name">Emily</div>
     </div>
     <div class="line-body">
@@ -763,7 +763,7 @@
 
   <div class="line-card mao" id="line-8">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩</span>
+      <span class="speaker-avatar">👧</span>
       <div class="speaker-name">Mao</div>
     </div>
     <div class="line-body">
@@ -778,7 +778,7 @@
 
   <div class="line-card emily" id="line-9">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩‍🦰</span>
+      <span class="speaker-avatar">👱‍♀️</span>
       <div class="speaker-name">Emily</div>
     </div>
     <div class="line-body">
@@ -823,7 +823,7 @@
 
   <div class="line-card emily" id="line-12">
     <div class="speaker-badge">
-      <span class="speaker-avatar">👩‍🦰</span>
+      <span class="speaker-avatar">👱‍♀️</span>
       <div class="speaker-name">Emily</div>
     </div>
     <div class="line-body">
@@ -863,9 +863,9 @@
     <h3>🎭 ロールプレイ — 役を選んで練習しよう</h3>
     <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">自分の役を選ぶと、相手の台詞を自動で読み上げます。青いカードをクリックしたら音が出ます。</p>
     <div class="role-select">
-      <button class="role-btn" id="role-emily" onclick="selectRole('Emily')"><span class="role-avatar">👩‍🦰</span>Emily役</button>
+      <button class="role-btn" id="role-emily" onclick="selectRole('Emily')"><span class="role-avatar">👱‍♀️</span>Emily役</button>
       <button class="role-btn" id="role-ken" onclick="selectRole('Ken')"><span class="role-avatar">🧑</span>Ken役</button>
-      <button class="role-btn" id="role-mao" onclick="selectRole('Mao')"><span class="role-avatar">👩</span>Mao役</button>
+      <button class="role-btn" id="role-mao" onclick="selectRole('Mao')"><span class="role-avatar">👧</span>Mao役</button>
     </div>
     <div class="roleplay-script" id="roleplay-script"></div>
   </div>
@@ -1279,7 +1279,7 @@ function renderRoleplay() {
   dialog.forEach((line, i) => {
     const div = document.createElement('div');
     const isMyTurn = line.speaker === selectedRole;
-    const avatar = {Emily:'👩‍🦰',Ken:'🧑',Mao:'👩'}[line.speaker];
+    const avatar = {Emily:'👱‍♀️',Ken:'🧑',Mao:'👧'}[line.speaker];
     if (isMyTurn) {
       div.className = 'roleplay-line my-turn';
       div.innerHTML = `${avatar} <strong>${line.speaker}:</strong> ${line.text} <span style="color:var(--green)">← あなたの番！</span>`;
