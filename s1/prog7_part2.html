@@ -637,7 +637,6 @@
   <button class="tab-btn" onclick="switchTab('vocab')"><span class="tab-icon">🃏</span>単語</button>
   <button class="tab-btn" onclick="switchTab('practice')"><span class="tab-icon">🎧</span>練習</button>
   <button class="tab-btn" onclick="switchTab('writing')"><span class="tab-icon">⬛</span>黒塗り・和→英</button>
-  <button class="tab-btn" onclick="switchTab('roulette')"><span class="tab-icon">🎰</span>ルーレット</button>
 </div>
 
 <div id="tab-dialog" class="tab-panel active">
@@ -1040,32 +1039,6 @@
     <textarea class="big-textarea" placeholder="A: How can I go to Hokkaido?&#10;B: By plane.&#10;A: Can I take a picture here?&#10;B: Yes, you can."></textarea>
   </div>
 
-</div>
-
-<!-- ===================== TAB 4: ROULETTE ===================== -->
-<div id="tab-roulette" class="tab-panel">
-  <div class="roulette-area">
-
-    <div class="roulette-question">
-      <h3>今日の質問：</h3>
-      <div class="q-display" id="rq-display">
-        <span class="q-highlight">How</span> can I go there?
-      </div>
-    </div>
-
-
-    <div class="roulette-wheel">
-      <div class="wheel-pointer">▼</div>
-      <canvas id="rouletteCanvas" width="280" height="280"></canvas>
-    </div>
-
-    <button class="spin-btn" id="spin-btn" onclick="spinWheel()">🎰 スタート！</button>
-
-    <div class="result-display" id="result-display">
-      ← スタートボタンを押してね！
-    </div>
-
-  </div>
 </div>
 
 <!-- ===================== TAB 5: VOCAB ===================== -->
@@ -1471,12 +1444,12 @@ function resetRevealFull() {
 
 // ===================== ROULETTE =====================
 const students = [
-  { name: 'Lily', emoji: '🌸', speak: 'Lily' },
-  { name: 'Mia',  emoji: '🎵', speak: 'うたの' },
-  { name: 'Leo', emoji: '⚡', speak: 'りゅうせい', male: true },
-  { name: 'Ken',  emoji: '🏃', speak: 'Ken' },
-  { name: 'Noah',   emoji: '🧑', speak: 'Noah' },
-  { name: 'Emma',    emoji: '👧', speak: 'Emma' }
+  { name: 'Ryusei', emoji: '🌸', speak: 'りゅうせい', male: true },
+  { name: 'Kohei',  emoji: '🎵', speak: 'こうへい', male: true },
+  { name: 'Kota',   emoji: '⚡', speak: 'こうた', male: true },
+  { name: 'Mao',    emoji: '🏃', speak: 'まお' },
+  { name: 'Utano',  emoji: '🧑', speak: 'うたの' },
+  { name: 'Sakino', emoji: '👧', speak: 'さきの' }
 ];
 
 const segColors = ['#f59e0b','#fb923c','#ef4444','#a855f7','#3b82f6','#22c55e'];
