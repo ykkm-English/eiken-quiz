@@ -165,7 +165,7 @@ function nh1Message(item){
   return '英語の授業で使ったゲーム教材（' + item.book + ' ' + item.unit + '）です。\n'
     + '下のリンクをタップ（PCならクリック）すると開けます（PCでもiPadでもそのまま使えます）。\n\n'
     + urlOf(item) + '\n\n'
-    + '単語カードやクイズで復習してね！';
+    + (/^(NEW HORIZON|SUNSHINE)/.test(item.book) ? '単語カードやクイズをやってみよう！' : '単語カードやクイズで復習してね！');
 }
 
 function makeCard(item, msgFnName, listName, i){
