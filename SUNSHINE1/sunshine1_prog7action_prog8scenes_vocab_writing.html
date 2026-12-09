@@ -51,7 +51,14 @@ h1{font-size:1.7rem;font-weight:900}
 .info2 .ln{display:inline-block;width:170px;border-bottom:5px solid #1e293b;height:1.4em}
 .info2 .dt{display:inline-block;width:150px;border-bottom:5px solid #1e293b;height:1.4em;text-align:center;color:#1e293b;font-weight:400}
 .info2 .dt i{font-style:normal;font-size:1.5rem;font-weight:900}
-@media print{.head2{padding-bottom:6px}.head2 .big{font-size:1.85rem}.score2{height:92px;width:130px;font-size:2.3rem}.info2{margin-top:10px;font-size:1.2rem;gap:10px}.info2 .ln{width:125px}.info2 .dt{width:125px}}
+@media print{.head2{padding-bottom:6px}.head2 .big{font-size:1.65rem}.score2{height:92px;width:130px;font-size:2.3rem}.info2{margin-top:10px;font-size:1.2rem;gap:10px}.info2 .ln{width:125px}.info2 .dt{width:125px}}
+/* date field fixed wide, big slash */
+.info2>div:nth-child(1){flex:none}
+.info2>div:nth-child(2),.info2>div:nth-child(3){flex:1 1 0;min-width:0}
+.info2 .ln{flex:1;width:auto;min-width:40px}
+.info2 .dt{position:relative;width:190px;flex:none}
+.info2 .dt i{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:2.8rem;line-height:1;font-weight:900;color:#1e293b}
+@media print{.info2{font-size:1.1rem;gap:8px}.info2 .dt{width:135px}.info2 .dt i{font-size:2.3rem}}
 </style></head><body>
 <div class="bar"><button class="btn" onclick="window.print()">🖨 印刷する（B5）</button><span class="note">印刷設定で「用紙サイズ：B5」を選んでください</span></div>
 <div class="sheet"><div class="head2"><div class="top"><div><div class="big">Sunshine 1 ／ Program 7 Action<br>＋ Program 8 Scenes</div><div class="small">単語テスト — 英語を書こう</div></div>
