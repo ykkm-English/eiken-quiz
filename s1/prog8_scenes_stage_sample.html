@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【見本】SUNSHINE 1 Program 8 Scenes — 1文ずつ3段階</title>
+<style>
+:root{--bg:#fff8f0;--gold:#f59e0b;--orange:#fb923c;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#f59e0b,#fb923c);color:#fff;text-align:center;padding:20px 12px}
+header small{letter-spacing:3px;font-weight:700;font-size:.8rem}
+header h1{font-size:1.5rem;margin-top:4px}
+.sample{background:#fef3c7;color:#92400e;text-align:center;padding:6px;font-size:.85rem;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:16px}
+.prog{display:flex;gap:6px;margin-bottom:12px}
+.prog span{flex:1;height:10px;border-radius:5px;background:var(--border)}
+.prog span.done{background:var(--green)}.prog span.now{background:var(--gold)}
+.steps{display:flex;gap:8px;margin-bottom:12px}
+.step{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:#fff;border:2px solid var(--border);font-size:.85rem;font-weight:800;color:var(--muted)}
+.step.now{border-color:var(--gold);background:#fffbeb;color:#b45309}
+.step.ok{border-color:var(--green);color:#15803d;background:#f0fdf4}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.1);padding:20px}
+.who{font-weight:800;color:#7c3aed;margin-bottom:8px}
+.task{font-size:.9rem;color:var(--muted);margin-bottom:10px;font-weight:700}
+.big{font-size:1.5rem;font-weight:900;line-height:1.6;margin-bottom:14px}
+.ja{font-size:1.2rem;font-weight:700;margin-bottom:14px}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--text);text-align:center;margin:0 2px}
+.blank.mask{background:#1e293b;color:#1e293b;border-radius:6px;border:none;padding:0 8px}
+.blank.filled{background:#dcfce7;color:#15803d;border-radius:6px;border:none;padding:0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.opt{font:inherit;font-weight:800;font-size:1.05rem;padding:12px 16px;border-radius:12px;border:2px solid var(--border);background:#fff;cursor:pointer;min-height:48px}
+.opt:active{transform:scale(.97)}
+.opt.ng{background:#fee2e2;border-color:var(--red);color:var(--red)}
+.opt.ok{background:#dcfce7;border-color:var(--green);color:#15803d}
+.opt.used{opacity:.3;pointer-events:none}
+.build{min-height:58px;border:2px dashed var(--border);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.fb{min-height:1.6em;font-weight:800;margin:8px 0}
+.fb.ok{color:#15803d}.fb.ng{color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;padding:12px 20px;border:none;border-radius:999px;cursor:pointer;background:var(--gold);color:#fff;font-size:1rem}
+.btn.sub{background:#eff6ff;color:var(--blue)}
+.btn[disabled]{opacity:.4}
+.end{text-align:center;padding:30px 10px}
+.end .big{font-size:2rem}
+</style>
+</head>
+<body>
+<header><small>SUNSHINE 1 ｜ PROGRAM 8 ｜ SCENES</small><h1>🏠 1文ずつ3段階で練習</h1></header>
+<div class="sample">※ 見本です。文は動きを見るための仮のもので、教科書の本文そのものではありません。</div>
+<main>
+  <div class="prog" id="prog"></div>
+  <div class="steps" id="steps"></div>
+  <div class="card" id="card"></div>
+</main>
+<script>
+// key = 黒塗り・並べ替えの対象にする語（黒塗りは key の語だけ）
+const S=[
+ {who:'Mom',en:'Can you help me?',ja:'手伝ってくれる？',words:['Can','you','help','me?'],key:[2]},
+ {who:'Kenta',en:'Sure. What are you doing?',ja:'いいよ。何をしているの？',words:['Sure.','What','are','you','doing?'],key:[1,4]},
+ {who:'Mom',en:"I'm cooking dinner.",ja:'夕食を作っているところです。',words:["I'm",'cooking','dinner.'],key:[1,2]},
+ {who:'Kenta',en:'Are you watching TV?',ja:'テレビを見ているの？',words:['Are','you','watching','TV?'],key:[2,3]},
+ {who:'Mom',en:"No, I'm not. I'm studying English.",ja:'いいえ。英語を勉強しているの。',words:['No,',"I'm",'not.',"I'm",'studying','English.'],key:[4,5]}
+];
+const DISTR=['going','eating','making','reading','playing','school'];
+let si=0,stage=0;
+const $=id=>document.getElementById(id);
+const strip=w=>w.replace(/[.,?!]/g,'');
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function head(){
+  $('prog').innerHTML=S.map((_,i)=>`<span class="${i<si?'done':i===si?'now':''}"></span>`).join('');
+  const L=['① 英語→日本語','② 日本語→黒塗り英語','③ 日本語→英語'];
+  $('steps').innerHTML=L.map((t,i)=>`<div class="step ${i<stage?'ok':i===stage?'now':''}">${t}</div>`).join('');
+}
+function render(){
+  if(si>=S.length){$('prog').innerHTML='';$('steps').innerHTML='';
+    $('card').innerHTML='<div class="end"><div class="big">🎉 全部クリア！</div><p style="margin:12px 0">'+S.length+'文 × 3段階 おつかれさま！</p><button class="btn" onclick="si=0;stage=0;render()">もう一度</button></div>';return}
+  head();[st1,st2,st3][stage]();
+}
+function next(){ if(stage<2)stage++;else{stage=0;si++} render() }
+function nextBtn(label){return `<button class="btn" id="nx" disabled onclick="next()">${label||'つぎへ ▶'}</button>`}
+function unlock(){const b=$('nx');b.disabled=false}
+function fb(ok,msg){const f=$('fb');f.className='fb '+(ok?'ok':'ng');f.textContent=msg}
+// ① 英→日
+function st1(){
+  const s=S[si];
+  const others=shuffle(S.filter((_,i)=>i!==si)).slice(0,2).map(o=>o.ja);
+  const opts=shuffle([s.ja,...others]);
+  $('card').innerHTML=`<div class="who">${s.who}</div><div class="task">英語を読んで、正しい日本語をえらぼう</div>
+  <div class="big">${s.en}</div><div class="row" style="margin-bottom:8px"><button class="btn sub" onclick="speak(S[si].en)">🔊 読む</button></div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div>${nextBtn()}`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.dataset.v===s.ja){b.classList.add('ok');fb(true,'⭕ せいかい！');speak(s.en);unlock()}
+    else{b.classList.add('ng');fb(false,'❌ もう一度')}});
+}
+// ② 日→黒塗り英
+function st2(){
+  const s=S[si];let filled=0;const keys=s.key;
+  const bank=shuffle([...new Set([...keys.map(k=>strip(s.words[k])),...shuffle(DISTR).slice(0,3)])]);
+  const sent=s.words.map((w,i)=>keys.includes(i)?`<span class="blank mask" data-i="${i}">${strip(w)}</span>${/[.,?!]$/.test(w)?w.slice(-1):''}`:w).join(' ');
+  $('card').innerHTML=`<div class="who">${s.who}</div><div class="task">日本語を見て、黒塗りの英語をえらぼう（前から順に）</div>
+  <div class="ja">${s.ja}</div><div class="big" id="sent">${sent}</div>
+  <div class="opts">${bank.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div>${nextBtn()}`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const want=strip(s.words[keys[filled]]);
+    if(b.dataset.v===want){
+      b.classList.add('used');const m=document.querySelector(`.blank[data-i="${keys[filled]}"]`);
+      m.classList.remove('mask');m.classList.add('filled');filled++;fb(true,'⭕ OK！');
+      if(filled===keys.length){fb(true,'⭕ かんぺき！');speak(s.en);unlock()}
+    }else{b.classList.add('ng');fb(false,'❌ もう一度');setTimeout(()=>b.classList.remove('ng'),500)}});
+}
+// ③ 日→英（並べ替え）
+function st3(){
+  const s=S[si];let got=[];
+  const pool=shuffle(s.words.map((w,i)=>({w,i})));
+  $('card').innerHTML=`<div class="who">${s.who}</div><div class="task">日本語を見て、単語をタップして英文を作ろう</div>
+  <div class="ja">${s.ja}</div><div class="build" id="build"></div>
+  <div class="opts" id="pool">${pool.map(p=>`<button class="opt" data-k="${p.i}" data-w="${p.w}">${p.w}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div>
+  <div class="row"><button class="btn sub" onclick="st3()">やり直し</button>${nextBtn('次の文へ ▶')}</div>`;
+  document.querySelectorAll('#pool .opt').forEach(b=>b.onclick=()=>{
+    got.push(b);b.classList.add('used');
+    $('build').innerHTML=got.map(g=>`<span class="opt ok">${g.dataset.w}</span>`).join('');
+    if(got.length===s.words.length){
+      const ans=got.map(g=>g.dataset.w).join(' ');
+      if(ans===s.words.join(' ')){fb(true,'⭕ 英文かんせい！');speak(s.en);unlock()}
+      else fb(false,'❌ 順番がちがうよ。「やり直し」を押してね')}
+  });
+}
+render();
+</script>
+</body>
+</html>
