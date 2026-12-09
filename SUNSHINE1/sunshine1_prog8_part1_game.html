@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUNSHINE 1 Program 8 Part 1 — 年越しイベントのライブ配信</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff8f0;
+    --card: #ffffff;
+    --gold: #f59e0b;
+    --orange: #fb923c;
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 16px rgba(0,0,0,0.1);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* === HEADER === */
+  header {
+    background: linear-gradient(135deg, #f59e0b, #fb923c);
+    color: white;
+    text-align: center;
+    padding: 28px 20px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '🐘🌍✈️🎒🌅🦁';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.15;
+    top: 8px; left: 10px;
+    letter-spacing: 8px;
+  }
+  header::after {
+    content: '🐘🌍✈️🎒🌅🦁';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.15;
+    bottom: 8px; right: 10px;
+    letter-spacing: 8px;
+  }
+  .header-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    line-height: 1.2;
+  }
+  header p {
+    margin-top: 8px;
+    font-size: 1rem;
+    opacity: 0.9;
+  }
+
+  /* === TABS === */
+  .tab-bar {
+    display: flex;
+    background: white;
+    border-bottom: 3px solid var(--gold);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 90px;
+    padding: 14px 8px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .tab-btn span.tab-icon { font-size: 1.4rem; }
+  .tab-btn.active {
+    color: var(--orange);
+    border-bottom: 4px solid var(--orange);
+    background: #fff5eb;
+  }
+  .tab-btn:hover:not(.active) { background: #f8f9fa; color: var(--gold); }
+
+  .tab-panel { display: none; padding: 24px 16px 40px; max-width: 860px; margin: 0 auto; }
+  .tab-panel.active { display: block; }
+
+  /* === DIALOG CARDS === */
+  .scene-header {
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border: 2px solid #764ba233;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .scene-header h2 { font-size: 1.2rem; color: #4c1d95; }
+  .scene-header p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+
+  .dialog-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    justify-content: flex-end; /* 右利きユーザー向けに右端寄せ */
+  }
+  .ctrl-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn.gold { background: var(--gold); color: white; }
+  .ctrl-btn.orange { background: var(--orange); color: white; }
+  .ctrl-btn.blue { background: var(--blue); color: white; }
+  .ctrl-btn.outline { background: white; color: var(--text); border: 2px solid var(--border); }
+  .ctrl-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .ctrl-btn:active { transform: translateY(0); }
+
+  .line-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--gold);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .line-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .line-card.mao { border-left-color: var(--purple); }
+
+  .speaker-badge {
+    min-width: 54px;
+    text-align: center;
+  }
+  .speaker-avatar {
+    font-size: 2.4rem;
+    line-height: 1;
+    display: block;
+  }
+  .speaker-name {
+    font-size: 0.72rem;
+    font-weight: 900;
+    margin-top: 4px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .line-body { flex: 1; }
+  .line-en {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .line-jp {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.6;
+    transition: opacity 0.3s;
+  }
+  .line-jp.hidden { display: none; }
+
+  .line-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end; /* 右利きユーザー向けに右端寄せ */
+  }
+  .line-actions .speak-btn.slow { order: -1; } /* 並び順：ゆっくり→読む（読むが一番右） */
+  .speak-btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .speak-btn.en { background: #dbeafe; color: #1d4ed8; }
+  .speak-btn.slow { background: #fef3c7; color: #92400e; }
+  .speak-btn:hover { transform: scale(1.05); }
+
+  /* Key phrases highlight */
+  .key { color: var(--orange); font-weight: 900; }
+
+  /* === PRACTICE TAB === */
+  .practice-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .practice-section h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .role-select {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .role-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 16px;
+    border: 3px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .role-btn:hover, .role-btn.selected { border-color: var(--orange); background: #fff5eb; color: var(--orange); }
+  .role-btn .role-avatar { font-size: 2rem; display: block; margin-bottom: 4px; }
+
+  .roleplay-script {
+    margin-top: 16px;
+  }
+  .roleplay-line {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .roleplay-line.partner {
+    background: #dbeafe;
+    border-left: 4px solid var(--blue);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .roleplay-line.partner:hover { background: #bfdbfe; }
+  .roleplay-line.my-turn {
+    background: #f0fdf4;
+    border-left: 4px solid var(--green);
+    opacity: 0.7;
+    font-style: italic;
+  }
+  .play-icon { font-size: 1.2rem; }
+
+  /* === WRITING TAB === */
+  .worksheet-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .worksheet-header h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--orange);
+  }
+  .worksheet-header p {
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .fill-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--gold);
+  }
+  .fill-card .q-num {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .fill-card .q-jp {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .fill-card .q-en {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 2;
+    margin-bottom: 12px;
+  }
+  .reveal-bar {
+    display: inline-block;
+    background: #1e293b;
+    color: #1e293b;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    min-width: 80px;
+    padding: 3px 12px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+    text-align: center;
+    user-select: none;
+    vertical-align: middle;
+  }
+  .reveal-bar:hover { background: #334155; color: #334155; }
+  .reveal-bar.revealed { background: var(--green); color: white; }
+
+  .free-write-area {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--purple);
+  }
+  .free-write-area h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: var(--purple);
+  }
+  .write-prompt {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+  .big-textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Nunito', 'Noto Sans JP', sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+  }
+  .big-textarea:focus { border-color: var(--purple); background: white; }
+
+  /* === ROULETTE TAB === */
+  .roulette-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 0;
+  }
+
+  .roulette-question {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    width: 100%;
+    border-top: 4px solid var(--orange);
+  }
+  .roulette-question h3 { font-size: 1rem; color: var(--muted); margin-bottom: 8px; }
+  .q-display {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .q-display .q-highlight { color: var(--orange); }
+
+  .roulette-wheel {
+    width: 280px;
+    height: 280px;
+    position: relative;
+  }
+  #rouletteCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+  .wheel-pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+
+  .spin-btn {
+    padding: 18px 48px;
+    background: linear-gradient(135deg, var(--orange), #ef4444);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 24px rgba(251,146,60,0.4);
+    letter-spacing: 1px;
+  }
+  .spin-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(251,146,60,0.5); }
+  .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .result-display {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--orange);
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: var(--card);
+    border-radius: var(--radius);
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+
+  .q-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .q-chip {
+    padding: 8px 16px;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    background: white;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .q-chip.active { border-color: var(--orange); background: #fff5eb; color: var(--orange); }
+  .q-chip:hover { border-color: var(--gold); }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: fall 2.5s linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* === WORD CARDS === */
+  .vocab-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: flex-end; /* 右利きユーザー向けに右端寄せ */
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .flip-card {
+    height: 160px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    border-radius: var(--radius);
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+  }
+  .flip-front {
+    background: white;
+    border-top: 5px solid var(--gold);
+  }
+  .flip-back {
+    background: linear-gradient(135deg, #fff8f0, #fef3c7);
+    border-top: 5px solid var(--orange);
+    transform: rotateY(180deg);
+  }
+  .flip-en {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .flip-pos {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 2px 10px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .flip-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .flip-ja {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .flip-ex {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .flip-speak {
+    margin-top: 8px;
+    padding: 4px 12px;
+    border: none;
+    border-radius: 50px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .flip-speak:hover { background: #bfdbfe; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6rem; }
+    .tab-btn { font-size: 0.78rem; padding: 12px 6px; }
+  }
+  .line-card.emily { border-left-color: var(--green); }
+  body.blackout .line-en .key { background: #1e293b; color: #1e293b; border-radius: 6px; cursor: pointer; padding: 0 4px; }
+  body.blackout .line-en .key.shown { background: var(--green); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-label">SUNSHINE 1 &nbsp;|&nbsp; Program 8 Part 1</div>
+  <h1>🎍 New Year Countdown 🎆</h1>
+  <p>— 年越しイベントのライブ配信 ／ Daniel —</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('dialog')"><span class="tab-icon">📖</span>本文</button>
+  <button class="tab-btn" onclick="switchTab('vocab')"><span class="tab-icon">🃏</span>単語</button>
+  <button class="tab-btn" onclick="switchTab('practice')"><span class="tab-icon">🎧</span>練習</button>
+  <button class="tab-btn" onclick="switchTab('writing')"><span class="tab-icon">⬛</span>黒塗り・和→英</button>
+  <button class="tab-btn" onclick="switchTab('roulette')"><span class="tab-icon">🎰</span>ルーレット</button>
+</div>
+
+<div id="tab-dialog" class="tab-panel active">
+
+  <div class="scene-header">
+    <h2>🎆 場面：ダニエルが年越しイベントの会場からライブ配信しています</h2>
+    <p>ダニエルは両親とミライパークで年越しカウントダウンイベントに参加しています。まわりの様子を伝えています。</p>
+    <p style="margin-top:10px;font-weight:800;color:#4c1d95;">❓ だれが年越しイベントに参加しているのでしょうか。</p>
+  </div>
+
+  <div class="dialog-controls">
+    <button class="ctrl-btn gold" onclick="readAll()">▶ 全部読む</button>
+    <button class="ctrl-btn outline" id="jp-toggle-btn" onclick="toggleAllJp()">🇯🇵 日本語を表示</button>
+    <button class="ctrl-btn orange" id="bo-toggle-btn" onclick="toggleBlackout()">⬛ 黒塗りで読む</button>
+    <button class="ctrl-btn blue" onclick="stopSpeech()">⏹ 止める</button>
+  </div>
+  <p id="bo-help" style="display:none;color:var(--muted);font-size:0.88rem;margin-bottom:12px;">⬛ 黒い部分をタップすると、答えの単語が見えます。声に出して言ってから確認しよう！</p>
+
+  <div class="line-card " id="line-1">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">Hi! I'm in Mirai Park with my parents.</div>
+      <div class="line-jp hidden">やあ！ぼくは両親といっしょにミライパークにいるよ。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Hi! I\'m in Mirai Park with my parents.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Hi! I\'m in Mirai Park with my parents.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-2">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en"><span class="key">We're</span> <span class="key">enjoying</span> the New Year <span class="key">countdown</span> event.</div>
+      <div class="line-jp hidden">ぼくたちは年越しカウントダウンイベントを楽しんでいるんだ。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('We\'re enjoying the New Year countdown event.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('We\'re enjoying the New Year countdown event.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-3">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en"><span class="key">Mom</span> is <span class="key">talking</span> with Mao and her mother.</div>
+      <div class="line-jp hidden">お母さんはマオとマオのお母さんとおしゃべり中だよ。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Mom is talking with Mao and her mother.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Mom is talking with Mao and her mother.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-4">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">Dad is <span class="key">in front of</span> the takoyaki <span class="key">stand</span>.</div>
+      <div class="line-jp hidden">お父さんはたこ焼きの屋台の前にいるよ。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Dad is in front of the takoyaki stand.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Dad is in front of the takoyaki stand.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-5">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">Let's eat some takoyaki with him.</div>
+      <div class="line-jp hidden">お父さんといっしょにたこ焼きを食べよう。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Let\'s eat some takoyaki with him.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Let\'s eat some takoyaki with him.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-6">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">Oh, no! He's not <span class="key">buying</span> takoyaki.</div>
+      <div class="line-jp hidden">あれ、たいへん！お父さんはたこ焼きを買っていないよ。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Oh, no! He\'s not buying takoyaki.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Oh, no! He\'s not buying takoyaki.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-7">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">He's <span class="key">just</span> <span class="key">shooting</span> a video!</div>
+      <div class="line-jp hidden">ただ動画を撮っているだけだ！</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('He\'s just shooting a video!')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('He\'s just shooting a video!')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-8">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">Oh! It's <span class="key">almost</span> <span class="key">midnight</span>.</div>
+      <div class="line-jp hidden">あっ！もうすぐ真夜中だ。</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Oh! It\'s almost midnight.')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Oh! It\'s almost midnight.')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-card " id="line-9">
+    <div class="speaker-badge">
+      <span class="speaker-avatar">👦</span>
+      <div class="speaker-name">Daniel</div>
+    </div>
+    <div class="line-body">
+      <div class="line-en">Three, two, one, Happy New Year!</div>
+      <div class="line-jp hidden">3、2、1、ハッピーニューイヤー！</div>
+      <div class="line-actions">
+        <button class="speak-btn en" onclick="speak('Three, two, one, Happy New Year!')">🔊 読む</button>
+        <button class="speak-btn slow" onclick="speakSlow('Three, two, one, Happy New Year!')">🐢 ゆっくり</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="practice-section" style="margin-top:24px;">
+    <h3>💡 Today's Expression（現在進行形：〜している）</h3>
+    <div class="line-en" style="margin-bottom:6px;">We're <span class="key">enjoying</span> the New Year countdown event.<br>He's not <span class="key">buying</span> takoyaki.</div>
+    <div class="line-jp" style="border-top:none;">「今まさにしている」ことは <b>be動詞 + 動詞ing</b> で表します。「〜していない」は be動詞のあとに not を入れます。（英語早わかり p.107）</div>
+    <div class="line-actions">
+      <button class="speak-btn slow" onclick="speakSlow('We are enjoying the New Year countdown event. He is not buying takoyaki.')">🐢 ゆっくり</button>
+      <button class="speak-btn en" onclick="speak('We are enjoying the New Year countdown event. He is not buying takoyaki.')">🔊 読む</button>
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <h3>🔤 アクセントに注意して言いましょう</h3>
+    <div class="line-actions" style="margin-top:6px;">
+      <button class="speak-btn en" onclick="speak('front')">🔊 front</button>
+      <button class="speak-btn en" onclick="speak('almost')">🔊 almost</button>
+      <button class="speak-btn en" onclick="speak('midnight')">🔊 midnight</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="tab-practice" class="tab-panel">
+
+  <div class="practice-section">
+    <h3>🎭 音読チャレンジ — 前半・後半を分けて読もう</h3>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">自分が読む部分を選ぶと、残りの部分を自動で読み上げます。青いカードをクリックしたら音が出ます。ペアで前半・後半を交代してもOK！</p>
+    <div class="role-select">
+      <button class="role-btn" id="role-first" onclick="selectRole('first')"><span class="role-avatar">👦</span>前半を読む</button>
+      <button class="role-btn" id="role-second" onclick="selectRole('second')"><span class="role-avatar">🎆</span>後半を読む</button>
+    </div>
+    <div class="roleplay-script" id="roleplay-script"></div>
+  </div>
+
+  <div class="practice-section">
+    <h3>🎧 リスニングクイズ</h3>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">音声を聞いて、正しい意味を選ぼう！</p>
+    <div id="lq-area"></div>
+    <button class="ctrl-btn gold" onclick="nextLQ()" id="lq-next-btn" style="margin-top:14px;">次の問題 ▶</button>
+  </div>
+
+  <div class="practice-section">
+    <h3>❓ Q&amp;A — 本文の内容をこたえよう</h3>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">黒い部分をタップすると答えが出ます。</p>
+    <div class="fill-card">
+      <div class="q-num">Q&amp;A 1</div>
+      <div class="q-en" style="line-height:1.6;">Is Mao in Mirai Park?</div>
+      <div class="reveal-bar reveal-full qa-ans" onclick="toggleReveal(this)" style="min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Yes, she is.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-num">Q&amp;A 2</div>
+      <div class="q-en" style="line-height:1.6;">What is Daniel's father doing?</div>
+      <div class="reveal-bar reveal-full qa-ans" onclick="toggleReveal(this)" style="min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">He's shooting a video.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-num">Think!</div>
+      <div class="q-jp" style="line-height:1.6;">だれが年越しイベントに参加しているのでしょうか。</div>
+      <div class="reveal-bar reveal-full qa-ans" onclick="toggleReveal(this)" style="min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Daniel and his parents, and Mao and her mother.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-num">Think!</div>
+      <div class="q-jp" style="line-height:1.6;">あなたは今、何をしていますか。（答えの例）</div>
+      <div class="reveal-bar reveal-full qa-ans" onclick="toggleReveal(this)" style="min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">I'm studying English. / I'm eating dinner.</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="tab-writing" class="tab-panel">
+
+  <div class="worksheet-header">
+    <h2>✏️ 黒塗りを読んで確認しよう</h2>
+  </div>
+  <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">日本語を見て英語を思い出し、黒い部分をタップして答え合わせ。タップすると音声も出ます。</p>
+
+  <div class="fill-card">
+    <div class="q-num">Question 1</div>
+    <div class="q-jp">やあ！ぼくは両親といっしょにミライパークにいるよ。</div>
+    <div class="q-en">Hi! I'm in Mirai Park with my <span class="reveal-bar" onclick="toggleReveal(this)">parents</span>.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 2</div>
+    <div class="q-jp">ぼくたちは年越しカウントダウンイベントを楽しんでいるんだ。</div>
+    <div class="q-en">We're <span class="reveal-bar" onclick="toggleReveal(this)">enjoying</span> the New Year <span class="reveal-bar" onclick="toggleReveal(this)">countdown</span> <span class="reveal-bar" onclick="toggleReveal(this)">event</span>.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 3</div>
+    <div class="q-jp">お母さんはマオとマオのお母さんとおしゃべり中だよ。</div>
+    <div class="q-en"><span class="reveal-bar" onclick="toggleReveal(this)">Mom</span> is <span class="reveal-bar" onclick="toggleReveal(this)">talking</span> with Mao and her mother.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 4</div>
+    <div class="q-jp">お父さんはたこ焼きの屋台の前にいるよ。</div>
+    <div class="q-en">Dad is <span class="reveal-bar" onclick="toggleReveal(this)">in front of</span> the takoyaki <span class="reveal-bar" onclick="toggleReveal(this)">stand</span>.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 5</div>
+    <div class="q-jp">お父さんといっしょにたこ焼きを食べよう。</div>
+    <div class="q-en">Let's <span class="reveal-bar" onclick="toggleReveal(this)">eat</span> some takoyaki with him.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 6</div>
+    <div class="q-jp">あれ、たいへん！お父さんはたこ焼きを買っていないよ。</div>
+    <div class="q-en">Oh, no! He's not <span class="reveal-bar" onclick="toggleReveal(this)">buying</span> takoyaki.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 7</div>
+    <div class="q-jp">ただ動画を撮っているだけだ！</div>
+    <div class="q-en">He's <span class="reveal-bar" onclick="toggleReveal(this)">just</span> <span class="reveal-bar" onclick="toggleReveal(this)">shooting</span> a video!</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 8</div>
+    <div class="q-jp">あっ！もうすぐ真夜中だ。</div>
+    <div class="q-en">Oh! It's <span class="reveal-bar" onclick="toggleReveal(this)">almost</span> <span class="reveal-bar" onclick="toggleReveal(this)">midnight</span>.</div>
+  </div>
+  <div class="fill-card">
+    <div class="q-num">Question 9</div>
+    <div class="q-jp">3、2、1、ハッピーニューイヤー！</div>
+    <div class="q-en">Three, two, one, <span class="reveal-bar" onclick="toggleReveal(this)">Happy New Year</span>!</div>
+  </div>
+
+  <button class="ctrl-btn outline" style="margin:16px auto;display:block;" onclick="resetReveal()">🔄 全部隠す</button>
+
+  <div style="margin-top:32px;">
+    <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:6px;">🇯🇵 → 🇺🇸 日本語を見て英語で言ってみよう</h3>
+    <div style="margin-bottom:16px;"></div>
+
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">やあ！ぼくは両親といっしょにミライパークにいるよ。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Hi! I'm in Mirai Park with my parents.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">ぼくたちは年越しカウントダウンイベントを楽しんでいるんだ。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">We're enjoying the New Year countdown event.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">お母さんはマオとマオのお母さんとおしゃべり中だよ。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Mom is talking with Mao and her mother.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">お父さんはたこ焼きの屋台の前にいるよ。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Dad is in front of the takoyaki stand.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">お父さんといっしょにたこ焼きを食べよう。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Let's eat some takoyaki with him.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">あれ、たいへん！お父さんはたこ焼きを買っていないよ。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Oh, no! He's not buying takoyaki.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">ただ動画を撮っているだけだ！</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">He's just shooting a video!</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">あっ！もうすぐ真夜中だ。</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Oh! It's almost midnight.</div>
+    </div>
+    <div class="fill-card">
+      <div class="q-jp" style="font-size:1.05rem;font-weight:700;color:var(--text);">3、2、1、ハッピーニューイヤー！</div>
+      <div class="reveal-bar reveal-full" onclick="toggleReveal(this)" style="margin-top:12px;min-width:0;width:100%;display:block;padding:8px 14px;border-radius:10px;text-align:left;">Three, two, one, Happy New Year!</div>
+    </div>
+
+    <button class="ctrl-btn outline" style="margin:16px auto;display:block;" onclick="resetRevealFull()">🔄 全部隠す</button>
+  </div>
+
+  <div class="free-write-area">
+    <h3>🖊️ 自由記述 — 自分のことを書いてみよう</h3>
+    <p class="write-prompt">あなたは今、何をしていますか？ <strong>I'm ~ing.</strong> を使って書いてみよう。</p>
+    <textarea class="big-textarea" placeholder="例：I'm studying English. / I'm eating dinner."></textarea>
+    <p style="margin-top:12px;color:var(--muted);font-size:0.88rem;">↑ここに自由に書いてOK！保存したいときは画面をスクショしてね📸</p>
+
+    <p class="write-prompt" style="margin-top:20px;"><strong>〜 is not ~ing.</strong> を使って、「今していないこと」を書いてみよう：</p>
+    <textarea class="big-textarea" placeholder="例：My father is not cooking.&#10;I'm not watching TV."></textarea>
+  </div>
+
+</div>
+
+<!-- ===================== TAB 4: ROULETTE ===================== -->
+<div id="tab-roulette" class="tab-panel">
+  <div class="roulette-area">
+
+    <div class="roulette-question">
+      <h3>今日の質問：</h3>
+      <div class="q-display" id="rq-display">
+        What <span class="q-highlight">are</span> you doing now?
+      </div>
+    </div>
+
+
+    <div class="roulette-wheel">
+      <div class="wheel-pointer">▼</div>
+      <canvas id="rouletteCanvas" width="280" height="280"></canvas>
+    </div>
+
+    <button class="spin-btn" id="spin-btn" onclick="spinWheel()">🎰 スタート！</button>
+
+    <div class="result-display" id="result-display">
+      ← スタートボタンを押してね！
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== TAB 5: VOCAB ===================== -->
+<div id="tab-vocab" class="tab-panel">
+
+  <div class="vocab-controls">
+    <button class="ctrl-btn gold" onclick="flipMode('en')">🇺🇸 英語→日本語</button>
+    <button class="ctrl-btn orange" onclick="flipMode('ja')">🇯🇵 日本語→英語</button>
+    <button class="ctrl-btn outline" onclick="resetAllCards()">🔄 全部戻す</button>
+  </div>
+
+  <div class="vocab-grid" id="vocab-grid"></div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+// ===================== TTS =====================
+function getEnVoice() {
+  const voices = speechSynthesis.getVoices().filter(v =>
+    v.lang.startsWith('en') && !v.name.toLowerCase().includes('japanese'));
+  if (!voices.length) return null;
+  const score = v => {
+    const n = v.name.toLowerCase();
+    let s = 0;
+    if (n.includes('natural')) s += 8;
+    if (n.includes('google')) s += 6;
+    if (n.includes('online')) s += 4;
+    if (n.includes('aria') || n.includes('jenny') || n.includes('emma')) s += 2;
+    if (v.lang.startsWith('en-US')) s += 1;
+    return s;
+  };
+  return voices.sort((a, b) => score(b) - score(a))[0];
+}
+
+function speakName(name, question, preferMale = false) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const isJapanese = /[぀-ヿ一-鿿]/.test(name);
+  const u1 = new SpeechSynthesisUtterance(name + '!');
+  u1.lang = isJapanese ? 'ja-JP' : 'en-US';
+  if (isJapanese) {
+    const jaVoices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('ja'));
+    const maleKeywords = ['ichiro', 'keita', 'male', 'man', 'haruto', 'takumi'];
+    const femaleKeywords = ['haruka', 'female', 'woman', 'ayumi', 'kyoko', 'nanami'];
+    let picked = null;
+    if (preferMale) {
+      picked = jaVoices.find(v => maleKeywords.some(k => v.name.toLowerCase().includes(k)));
+      if (!picked) picked = jaVoices.find(v => !femaleKeywords.some(k => v.name.toLowerCase().includes(k)));
+    }
+    if (!picked) picked = jaVoices[0];
+    if (picked) u1.voice = picked;
+  } else {
+    const v = getEnVoice(); if (v) u1.voice = v;
+  }
+  u1.rate = 0.9;
+  u1.onend = () => { setTimeout(() => speak(question), 300); };
+  speechSynthesis.speak(u1);
+}
+
+function speak(text, rate = 0.85) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const doSpeak = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    const v = getEnVoice();
+    if (v) u.voice = v;
+    u.rate = rate;
+    speechSynthesis.speak(u);
+  };
+  const voices = speechSynthesis.getVoices();
+  if (voices.length > 0) { doSpeak(); }
+  else { speechSynthesis.onvoiceschanged = () => { speechSynthesis.onvoiceschanged = null; doSpeak(); }; }
+}
+
+function speakSlow(text) { speak(text, 0.6); }
+function stopSpeech() { speechSynthesis.cancel(); }
+
+// ===================== TABS =====================
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'roulette') drawWheel(0);
+}
+
+// ===================== DIALOG =====================
+let jpVisible = false;
+function toggleAllJp() {
+  jpVisible = !jpVisible;
+  document.querySelectorAll('.line-jp').forEach(el => {
+    el.classList.toggle('hidden', !jpVisible);
+  });
+  document.getElementById('jp-toggle-btn').textContent = jpVisible ? '🙈 日本語を隠す' : '🇯🇵 日本語を表示';
+}
+
+const allLines = [
+  "Hi! I'm in Mirai Park with my parents.",
+  "We're enjoying the New Year countdown event.",
+  "Mom is talking with Mao and her mother.",
+  "Dad is in front of the takoyaki stand.",
+  "Let's eat some takoyaki with him.",
+  "Oh, no! He's not buying takoyaki.",
+  "He's just shooting a video!",
+  "Oh! It's almost midnight.",
+  "Three, two, one, Happy New Year!"
+];
+
+function readAll() {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  let i = 0;
+  const doSpeak = () => {
+    if (i >= allLines.length) return;
+    const u = new SpeechSynthesisUtterance(allLines[i]);
+    u.lang = 'en-US';
+    const v = getEnVoice();
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    u.onend = () => { i++; setTimeout(doSpeak, 600); };
+    speechSynthesis.speak(u);
+  };
+  const voices = speechSynthesis.getVoices();
+  if (voices.length > 0) { doSpeak(); }
+  else { speechSynthesis.onvoiceschanged = () => { speechSynthesis.onvoiceschanged = null; doSpeak(); }; }
+}
+
+function toggleBlackout() {
+  const on = document.body.classList.toggle('blackout');
+  if (!on) document.querySelectorAll('.line-en .key.shown').forEach(k => k.classList.remove('shown'));
+  document.getElementById('bo-toggle-btn').textContent = on ? '👀 黒塗りをやめる' : '⬛ 黒塗りで読む';
+  document.getElementById('bo-help').style.display = on ? 'block' : 'none';
+}
+document.addEventListener('click', e => {
+  const k = e.target.closest && e.target.closest('.line-en .key');
+  if (k && document.body.classList.contains('blackout')) {
+    k.classList.toggle('shown');
+    if (k.classList.contains('shown')) speak(k.textContent);
+  }
+});
+
+// ===================== PRACTICE - ROLE PLAY =====================
+const dialog = [
+  {
+    "part": "first",
+    "text": "Hi! I'm in Mirai Park with my parents."
+  },
+  {
+    "part": "first",
+    "text": "We're enjoying the New Year countdown event."
+  },
+  {
+    "part": "first",
+    "text": "Mom is talking with Mao and her mother."
+  },
+  {
+    "part": "first",
+    "text": "Dad is in front of the takoyaki stand."
+  },
+  {
+    "part": "first",
+    "text": "Let's eat some takoyaki with him."
+  },
+  {
+    "part": "second",
+    "text": "Oh, no! He's not buying takoyaki."
+  },
+  {
+    "part": "second",
+    "text": "He's just shooting a video!"
+  },
+  {
+    "part": "second",
+    "text": "Oh! It's almost midnight."
+  },
+  {
+    "part": "second",
+    "text": "Three, two, one, Happy New Year!"
+  }
+];
+
+let selectedRole = null;
+
+function selectRole(role) {
+  selectedRole = role;
+  ['first','second'].forEach(n => document.getElementById('role-' + n).classList.toggle('selected', role === n));
+  renderRoleplay();
+}
+
+function renderRoleplay() {
+  const container = document.getElementById('roleplay-script');
+  container.innerHTML = '';
+  dialog.forEach((line, i) => {
+    const div = document.createElement('div');
+    const isMyTurn = line.part === selectedRole;
+    if (isMyTurn) {
+      div.className = 'roleplay-line my-turn';
+      div.innerHTML = `👦 ${line.text} <span style="color:var(--green)">← あなたの番！</span>`;
+    } else {
+      div.className = 'roleplay-line partner';
+      div.title = 'クリックで読み上げ';
+      div.innerHTML = `<span class="play-icon">▶️</span> 👦 ${line.text}`;
+      const txt = line.text;
+      div.onclick = () => speak(txt);
+    }
+    container.appendChild(div);
+  });
+}
+
+// ===================== LISTENING QUIZ =====================
+const lqData = [
+  {
+    "audio": "Hi! I'm in Mirai Park with my parents.",
+    "choices": [
+      "やあ！ぼくは学校にいます。",
+      "やあ！ぼくは両親といっしょにミライパークにいます。",
+      "やあ！ぼくは友だちと公園で遊んでいます。",
+      "やあ！ぼくは両親に会いたいです。"
+    ],
+    "ans": 1
+  },
+  {
+    "audio": "We're enjoying the New Year countdown event.",
+    "choices": [
+      "ぼくたちは年越しカウントダウンイベントを楽しんでいます。",
+      "ぼくたちは新年の計画を立てています。",
+      "ぼくたちはカウントダウンの準備をしています。",
+      "ぼくたちは夏祭りを楽しんでいます。"
+    ],
+    "ans": 0
+  },
+  {
+    "audio": "Mom is talking with Mao and her mother.",
+    "choices": [
+      "お母さんはマオと走っています。",
+      "お母さんはマオとお父さんを探しています。",
+      "お母さんはマオとマオのお母さんとおしゃべりしています。",
+      "お母さんはマオにたこ焼きを買っています。"
+    ],
+    "ans": 2
+  },
+  {
+    "audio": "Dad is in front of the takoyaki stand.",
+    "choices": [
+      "お父さんはたこ焼きの屋台の前にいます。",
+      "お父さんはたこ焼きの屋台の後ろにいます。",
+      "お父さんはたこ焼きを作っています。",
+      "お父さんは家にいます。"
+    ],
+    "ans": 0
+  },
+  {
+    "audio": "Let's eat some takoyaki with him.",
+    "choices": [
+      "お父さんにたこ焼きを作ってあげよう。",
+      "お父さんといっしょに写真を撮ろう。",
+      "お父さんといっしょにたこ焼きを食べよう。",
+      "お父さんといっしょに帰ろう。"
+    ],
+    "ans": 2
+  },
+  {
+    "audio": "Oh, no! He's not buying takoyaki.",
+    "choices": [
+      "あれ、たいへん！お父さんはたこ焼きを買っていません。",
+      "あれ、たいへん！お父さんはたこ焼きを食べています。",
+      "やった！お父さんはたこ焼きを買っています。",
+      "あれ、たいへん！お父さんがいません。"
+    ],
+    "ans": 0
+  },
+  {
+    "audio": "He's just shooting a video!",
+    "choices": [
+      "お父さんは動画を見ているだけです。",
+      "お父さんはただ動画を撮っているだけです。",
+      "お父さんは写真を撮りたがっています。",
+      "お父さんは歌を歌っているだけです。"
+    ],
+    "ans": 1
+  },
+  {
+    "audio": "Oh! It's almost midnight.",
+    "choices": [
+      "あっ！もう朝です。",
+      "あっ！まだ夕方です。",
+      "あっ！もうすぐ真夜中です。",
+      "あっ！お昼ごはんの時間です。"
+    ],
+    "ans": 2
+  },
+  {
+    "audio": "Three, two, one, Happy New Year!",
+    "choices": [
+      "3、2、1、メリークリスマス！",
+      "3、2、1、お誕生日おめでとう！",
+      "3、2、1、いただきます！",
+      "3、2、1、ハッピーニューイヤー！"
+    ],
+    "ans": 3
+  }
+];
+let lqIndex = 0;
+let lqAnswered = false;
+
+function renderLQ() {
+  const area = document.getElementById('lq-area');
+  const q = lqData[lqIndex];
+  area.innerHTML = `
+    <div style="margin-bottom:14px;">
+      <button class="ctrl-btn gold" onclick="speak('${q.audio.replace(/'/g,"\\'")}')">🔊 音声を聞く</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;" id="lq-choices"></div>
+    <div id="lq-feedback" style="margin-top:12px;font-weight:800;font-size:1rem;"></div>
+  `;
+  const choicesDiv = document.getElementById('lq-choices');
+  q.choices.forEach((c, ci) => {
+    const btn = document.createElement('button');
+    btn.className = 'ctrl-btn outline';
+    btn.style.textAlign = 'left';
+    btn.style.padding = '12px 16px';
+    btn.style.borderRadius = '12px';
+    btn.style.fontSize = '0.95rem';
+    btn.textContent = (ci + 1) + '．' + c;
+    btn.onclick = () => checkLQ(ci, btn, q);
+    choicesDiv.appendChild(btn);
+  });
+  lqAnswered = false;
+}
+
+function checkLQ(ci, btn, q) {
+  if (lqAnswered) return;
+  lqAnswered = true;
+  const fb = document.getElementById('lq-feedback');
+  const allBtns = document.getElementById('lq-choices').querySelectorAll('button');
+  allBtns[q.ans].style.background = '#dcfce7';
+  allBtns[q.ans].style.borderColor = 'var(--green)';
+  allBtns[q.ans].style.color = 'var(--green)';
+  if (ci === q.ans) {
+    fb.textContent = '✅ 正解！すばらしい！';
+    fb.style.color = 'var(--green)';
+    launchConfetti();
+  } else {
+    btn.style.background = '#fee2e2';
+    btn.style.borderColor = 'var(--red)';
+    btn.style.color = 'var(--red)';
+    fb.textContent = '❌ 不正解... もう一度聞いてみよう！';
+    fb.style.color = 'var(--red)';
+  }
+}
+
+function nextLQ() {
+  lqIndex = (lqIndex + 1) % lqData.length;
+  renderLQ();
+}
+
+// ===================== FILL IN THE BLANKS =====================
+function toggleReveal(el) {
+  el.classList.toggle('revealed');
+  if (el.classList.contains('revealed')) {
+    speak(el.textContent.trim());
+  } else if (window.speechSynthesis) {
+    speechSynthesis.cancel();
+  }
+}
+
+function resetReveal() {
+  document.querySelectorAll('.reveal-bar:not(.reveal-full)').forEach(el => el.classList.remove('revealed'));
+}
+
+function resetRevealFull() {
+  document.querySelectorAll('.reveal-full').forEach(el => el.classList.remove('revealed'));
+}
+
+// ===================== ROULETTE =====================
+const students = [
+  { name: 'Ryusei', emoji: '🌸', speak: 'りゅうせい', male: true },
+  { name: 'Kohei',  emoji: '🎵', speak: 'こうへい', male: true },
+  { name: 'Kota',   emoji: '⚡', speak: 'こうた', male: true },
+  { name: 'Mao',    emoji: '🏃', speak: 'まお' },
+  { name: 'Utano',  emoji: '🧑', speak: 'うたの' },
+  { name: 'Sakino', emoji: '👧', speak: 'さきの' }
+];
+
+const segColors = ['#f59e0b','#fb923c','#ef4444','#a855f7','#3b82f6','#22c55e'];
+let currentAngle = 0;
+let spinning = false;
+
+const rqList = [
+  {
+    "text": "What <span class=\"q-highlight\">are</span> you doing now?",
+    "speak": "What are you doing now?"
+  },
+  {
+    "text": "Are you <span class=\"q-highlight\">enjoying</span> English class?",
+    "speak": "Are you enjoying English class?"
+  },
+  {
+    "text": "Is your mother <span class=\"q-highlight\">cooking</span> now?",
+    "speak": "Is your mother cooking now?"
+  },
+  {
+    "text": "Are you <span class=\"q-highlight\">eating</span> takoyaki now?",
+    "speak": "Are you eating takoyaki now?"
+  },
+  {
+    "text": "Is it <span class=\"q-highlight\">almost</span> lunch time?",
+    "speak": "Is it almost lunch time?"
+  },
+  {
+    "text": "What time is it? Is it <span class=\"q-highlight\">midnight</span>?",
+    "speak": "What time is it? Is it midnight?"
+  },
+  {
+    "text": "Is your father <span class=\"q-highlight\">talking</span> with your mother?",
+    "speak": "Is your father talking with your mother?"
+  },
+  {
+    "text": "Are you <span class=\"q-highlight\">shooting</span> a video now?",
+    "speak": "Are you shooting a video now?"
+  },
+  {
+    "text": "Are you <span class=\"q-highlight\">standing</span> in front of the door?",
+    "speak": "Are you standing in front of the door?"
+  },
+  {
+    "text": "Who is sitting <span class=\"q-highlight\">in front of</span> you?",
+    "speak": "Who is sitting in front of you?"
+  },
+  {
+    "text": "Do you say \"Happy <span class=\"q-highlight\">New Year</span>\" at midnight?",
+    "speak": "Do you say Happy New Year at midnight?"
+  },
+  {
+    "text": "Are you <span class=\"q-highlight\">enjoying</span> winter?",
+    "speak": "Are you enjoying winter?"
+  },
+  {
+    "text": "Is your friend <span class=\"q-highlight\">studying</span> now?",
+    "speak": "Is your friend studying now?"
+  },
+  {
+    "text": "What is your mom <span class=\"q-highlight\">doing</span> now?",
+    "speak": "What is your mom doing now?"
+  },
+  {
+    "text": "Do you like <span class=\"q-highlight\">takoyaki</span>?",
+    "speak": "Do you like takoyaki?"
+  },
+  {
+    "text": "Is the teacher <span class=\"q-highlight\">talking</span> now?",
+    "speak": "Is the teacher talking now?"
+  }
+];
+let rqIndex = 0;
+
+function drawWheel(angle) {
+  const canvas = document.getElementById('rouletteCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = 140, cy = 140, r = 135;
+  const seg = (Math.PI * 2) / students.length;
+  ctx.clearRect(0, 0, 280, 280);
+  students.forEach((s, i) => {
+    const start = angle + i * seg - Math.PI / 2;
+    const end = start + seg;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.fillStyle = segColors[i];
+    ctx.fill();
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + seg / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 14px Nunito, sans-serif';
+    ctx.fillText(s.name, r - 12, 5);
+    ctx.font = '18px serif';
+    ctx.fillText(s.emoji, r - 70, 7);
+    ctx.restore();
+  });
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.font = 'bold 18px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillText('🎰', cx, cy + 7);
+}
+
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTick(volume) {
+  const ctx = getAudioCtx();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.frequency.value = 800 + Math.random() * 200;
+  gain.gain.setValueAtTime(volume, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+  osc.start(ctx.currentTime);
+  osc.stop(ctx.currentTime + 0.04);
+}
+
+function playFanfare() {
+  const ctx = getAudioCtx();
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    osc.type = 'sine';
+    const t = ctx.currentTime + i * 0.15;
+    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    osc.start(t);
+    osc.stop(t + 0.25);
+  });
+}
+
+function spinWheel() {
+  if (spinning) return;
+  spinning = true;
+  document.getElementById('spin-btn').disabled = true;
+  document.getElementById('result-display').textContent = '🎰 回転中...';
+
+  const totalRotation = (Math.random() * 4 + 6) * Math.PI * 2;
+  const duration = 3500;
+  const start = performance.now();
+  const startAngle = currentAngle;
+  let lastTickAngle = currentAngle;
+  const tickInterval = (Math.PI * 2) / students.length;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4);
+    currentAngle = startAngle + totalRotation * ease;
+    drawWheel(currentAngle);
+
+    // セグメントを1つ越えるたびにチッと鳴らす
+    if (Math.abs(currentAngle - lastTickAngle) >= tickInterval) {
+      const volume = 0.1 + 0.25 * (1 - progress);
+      playTick(volume);
+      lastTickAngle = currentAngle;
+    }
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      spinning = false;
+      document.getElementById('spin-btn').disabled = false;
+      playFanfare();
+      showResult();
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function showResult() {
+  const seg = (Math.PI * 2) / students.length;
+  const normalized = ((-currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  const idx = Math.floor(normalized / seg) % students.length;
+  const s = students[idx];
+  const rd = document.getElementById('result-display');
+  rqIndex = Math.floor(Math.random() * rqList.length);
+  const q = rqList[rqIndex];
+  const isYesNo = /^(Can|Do|Is|Are|Does)\b/i.test(q.speak);
+  document.getElementById('rq-display').innerHTML = q.text + (isYesNo ? ' <span style="color:#ef4444;font-size:1.4rem;font-weight:900;">⤴</span>' : '');
+  rd.innerHTML = `${s.emoji} <strong>${s.name}</strong> の番です！`;
+  launchConfetti();
+  speakName(s.speak, rqList[rqIndex].speak, s.male === true);
+}
+
+// ===================== CONFETTI =====================
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  const colors = ['#f59e0b','#fb923c','#ef4444','#a855f7','#3b82f6','#22c55e','#ec4899'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.top = '-20px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (8 + Math.random() * 8) + 'px';
+    piece.style.height = (8 + Math.random() * 8) + 'px';
+    piece.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.innerHTML = '', 4000);
+}
+
+// ===================== VOCAB CARDS =====================
+const vocabData = [
+  {
+    "en": "we're",
+    "pos": "短縮形",
+    "ja": "私たちは〜です（we are の短縮形）",
+    "ex": "We're enjoying the event."
+  },
+  {
+    "en": "mom",
+    "pos": "名詞",
+    "ja": "お母さん、ママ",
+    "ex": "Mom is talking with Mao."
+  },
+  {
+    "en": "front",
+    "pos": "名詞",
+    "ja": "前、前面",
+    "ex": "Dad is in the front."
+  },
+  {
+    "en": "in front of ~",
+    "pos": "表現",
+    "ja": "〜の前に",
+    "ex": "Dad is in front of the takoyaki stand."
+  },
+  {
+    "en": "almost",
+    "pos": "副詞",
+    "ja": "ほとんど、もうすぐ",
+    "ex": "It's almost midnight."
+  },
+  {
+    "en": "midnight",
+    "pos": "名詞",
+    "ja": "真夜中、午前0時",
+    "ex": "It's almost midnight."
+  },
+  {
+    "en": "stand",
+    "pos": "名詞",
+    "ja": "屋台、売店（小学校既習：立つ）",
+    "ex": "Dad is in front of the takoyaki stand."
+  },
+  {
+    "en": "event",
+    "pos": "名詞",
+    "ja": "イベント、行事",
+    "ex": "We're enjoying the countdown event."
+  },
+  {
+    "en": "countdown",
+    "pos": "名詞",
+    "ja": "カウントダウン",
+    "ex": "Let's enjoy the countdown."
+  },
+  {
+    "en": "talk with ~",
+    "pos": "表現",
+    "ja": "〜とおしゃべりする",
+    "ex": "Mom is talking with Mao."
+  },
+  {
+    "en": "shoot a video",
+    "pos": "表現",
+    "ja": "動画を撮る",
+    "ex": "He's just shooting a video!"
+  },
+  {
+    "en": "just",
+    "pos": "副詞",
+    "ja": "ただ〜だけ、ちょうど",
+    "ex": "He's just shooting a video!"
+  },
+  {
+    "en": "be + ~ing",
+    "pos": "表現",
+    "ja": "〜している（現在進行形）",
+    "ex": "We're enjoying the event."
+  }
+];
+
+let currentMode = 'en'; // 'en' = 表: 英語, 'ja' = 表: 日本語
+
+function buildVocabCards() {
+  const grid = document.getElementById('vocab-grid');
+  grid.innerHTML = '';
+  vocabData.forEach((w, i) => {
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.id = 'vc-' + i;
+    card.onclick = () => {
+      card.classList.toggle('flipped');
+      // めくって開いたときに単語の発音を自動再生
+      if (card.classList.contains('flipped')) speak(w.en.replace('~', ''));
+    };
+    card.innerHTML = buildCardHTML(w, currentMode);
+    grid.appendChild(card);
+  });
+}
+
+function buildCardHTML(w, mode) {
+  const speakText = w.en.replace('~', '');
+  if (mode === 'en') {
+    return `
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="flip-en">${w.en}</div>
+          <div class="flip-pos">${w.pos}</div>
+          <button class="flip-speak" onclick="event.stopPropagation();speak('${speakText}')">🔊 読む</button>
+          <div class="flip-hint" style="margin-top:8px;">タップで日本語を確認</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-ja">${w.ja}</div>
+          <div class="flip-ex">${w.ex}</div>
+          <button class="flip-speak" onclick="event.stopPropagation();speak('${w.ex}')">🔊 例文</button>
+        </div>
+      </div>`;
+  } else {
+    return `
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="flip-en" style="font-size:1.3rem;">${w.ja}</div>
+          <div class="flip-pos">${w.pos}</div>
+          <div class="flip-hint" style="margin-top:8px;">タップで英語を確認</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-en">${w.en}</div>
+          <div class="flip-ex">${w.ex}</div>
+          <button class="flip-speak" onclick="event.stopPropagation();speak('${speakText}')">🔊 読む</button>
+        </div>
+      </div>`;
+  }
+}
+
+function flipMode(mode) {
+  currentMode = mode;
+  buildVocabCards();
+}
+
+function resetAllCards() {
+  document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+}
+
+// ===================== INIT =====================
+window.addEventListener('load', () => {
+  renderLQ();
+  drawWheel(0);
+  buildVocabCards();
+});
+// ===================== INIT =====================
+window.addEventListener('load', () => {
+  renderLQ();
+  drawWheel(0);
+  buildVocabCards();
+});
+</script>
+</body>
+</html>
