@@ -15,6 +15,9 @@
 
 # 書く単語テスト（印刷用）の形式
 - 形式は `SUNSHINE1/sunshine1_prog7action_prog8scenes_vocab_writing.html` と同じにする（B5・1ページ、問題の下に切り取り線と答え）。
-- 見出しの右に点数の枠（／問題数）、その下に **Date ／ Name ／ Checked by（添削者名）** の欄を入れる。
+- 見出しは、教科書名・単元名（例：Program 8 Part 1）を**大きく**、「単語テスト — 英語を書こう」は**小さく**する。
+- **Date ／ Name ／ Checked by（添削者名）** は、見出しの**太い線の上**に置く。日付も含め、すべて太い下線を引く。
+- 点数の枠（／問題数）は見出しの右に**大きく**置く。
+- 6枚（SUNSHINE1・NEWHORIZON1の書くテスト）すべて同じレイアウトにそろえてある。新しく作るときは `sunshine1_prog8_part1_vocab_writing.html` をひな形にする。
 - 印刷して先生が使うだけなので、生徒に送るメール文は不要。
 - 人名・作品名（Kevin, Mark, Lion Queen など）は問題に入れない。
