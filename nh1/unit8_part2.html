@@ -1475,6 +1475,8 @@ function flipCard() {
 function moveCard(d) {
   cardIdx = (cardIdx + d + WORDS.length) % WORDS.length;
   renderCard();
+  /* 「英→日」のときは、次へ進んだだけで英単語を自動で読み上げる（「日→英」は答えになるので読まない） */
+  if (cardDir === 'ej') { const w = WORDS[cardIdx]; speak(w.speak || w.en); }
 }
 
 /* ══════════ クイズ ══════════ */
