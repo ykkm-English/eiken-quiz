@@ -18,6 +18,7 @@
 - 見出しの右に点数の枠（／問題数）、その下に **Date ／ Name ／ Checked by（添削者名）** の欄を入れる。
 - 印刷して先生が使うだけなので、生徒に送るメール文は不要。
 - 人名・作品名（Kevin, Mark, Lion Queen など）は問題に入れない。
+- 見た目は `NEWHORIZON1/newhorizon1_unit8_part2_vocab_writing.html` に合わせる：大きい見出しに教材名（例：NEW HORIZON 1 ／ Unit 8 Part 2）、その下に小さく「単語テスト — 英語を書こう」。点数の枠は大きめ。Date／Name／Checked by の下線は細くする。
 
 # 音読メーター用テキストの形式
 - 会話文は、サンシャイン1と同じく話し手の名前を付ける（例：`Ken: ... Emily: ...`）。同じ人が続けて話すときは、名前は最初の1回だけ。
